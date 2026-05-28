@@ -1,0 +1,43 @@
+GET http://localhost:4004/odata/v4/library-srv
+
+###
+GET http://localhost:4004/odata/v4/library-srv/BooksSet(d290f1ee-6c54-4b01-90e6-d701748f0851)
+
+###
+GET http://localhost:4004/odata/v4/library-srv/BooksSet
+
+###
+POST http://localhost:4004/odata/v4/library-srv/BooksSet
+Content-Type: application/json
+
+{  
+  "title": "Refactoring",
+  "author": "Martin Fowler",
+  "price": 650.00,
+  "publishedDate": "2018-11-19T00:00:00Z",
+  "digitalCopy": true
+}
+
+###
+POST http://localhost:4004/odata/v4/library-srv/BooksSet
+Content-Type: application/json
+
+{  
+  "title": "Satyarth Prakash",
+  "author": "Swami Dayanand Saraswati",
+  "price": 650.00,
+  "publishedDate": "2018-11-19T00:00:00Z",
+  "digitalCopy": true
+}
+
+###
+PUT http://localhost:4004/odata/v4/library-srv/BooksSet(89fc1a4b-8bbb-4505-8752-134c525bda58)
+Content-Type: application/json
+
+{
+  "price": 2000
+}
+
+###
+DELETE http://localhost:4004/odata/v4/library-srv/BooksSet(550e8400-e29b-41d4-a716-446655440000)
+

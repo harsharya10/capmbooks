@@ -1,0 +1,69 @@
+{
+  "xsappname": "capmbooks",
+  "tenant-mode": "dedicated",
+  "description": "Security profile of called application",
+  "scopes": [
+    {
+      "name": "uaa.user",
+      "description": "UAA"
+    },
+    {
+      "name": "$XSAPPNAME.Admin",
+      "description": "Admin Scope"
+    },
+    {
+      "name": "$XSAPPNAME.Kids",
+      "description": "Kids"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "Token_Exchange",
+      "description": "UAA",
+      "scope-references": [
+        "uaa.user"
+      ]
+    },
+    {
+      "name": "Admin",
+      "description": "Admin",
+      "scope-references": [
+        "$XSAPPNAME.Admin"
+      ]
+    },
+    {
+      "name": "Kids",
+      "description": "Kids",
+      "attribute-references": [
+        "booksAgeGroup"
+      ],
+      "scope-references": [
+        "$XSAPPNAME.Kids"
+      ]
+    }
+  ],
+  "role-collections": [
+    {
+      "name": "AdminRoleCollection",
+      "description": "Role collection for Admin Group",
+      "role-template-references": [
+        "$XSAPPNAME.Admin"
+      ]
+    },
+    {
+      "name": "KidsRoleCollection",
+      "description": "Role collection for Kids",
+      "role-template-references": [
+        "$XSAPPNAME.Kids"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "name": "booksAgeGroup",
+      "description": "booksAgeGroup",
+      "valueType": "s",
+      "valueRequired": false
+    }
+  ]
+}
